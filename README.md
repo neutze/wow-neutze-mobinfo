@@ -6,9 +6,9 @@ MobInfo2 draws its mob tooltip with its text 4 pixels from the edge and leaves i
 
 - **Padding** like a normal tooltip: 10 pixels, or PrettyTooltip's padding if you run PrettyTooltip.
 - **At the mouse**: the tooltip follows the cursor like a normal tooltip.
-- **Look**: the game's normal tooltip border and background, or MobInfo2's own look.
+- **Look**: the game's normal tooltip border and background (`/nmi border` colours that border by the mob's reaction), or MobInfo2's own look.
 
-Type `/nmi` to see and change the switches. Each one can be turned off.
+Type `/nmi` to see and change the switches, or `/nmi options` for its options page when Neutze's Core is installed. Each one can be turned off; `/nmi padding <pixels>` and `/nmi offset <pixels>` fine-tune the padding and the distance from the cursor.
 
 It needs MobInfo2 and nothing else. It does not need any other Neutze add-on.
 
