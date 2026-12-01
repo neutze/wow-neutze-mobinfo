@@ -7,6 +7,8 @@
 --  * Look: "classic" gives it the game's own tooltip look (16 px grey tooltip border, dark blue background) in place
 --    of MobInfo2's thin border coloured by the mob's reaction. "mobinfo" leaves MobInfo2's look.
 -- /nmi shows the switches.
+local _, ns = ...
+local L = ns.L
 local PREFIX = "|cff66ccffNeutze's MobInfo2 Fix|r: "
 local MI_INSET, MI_EXTRA_W = 4, 12      -- what MobInfo2 itself leaves: text 4 px in, width = text + 12
 
@@ -118,13 +120,11 @@ local ev = CreateFrame("Frame")
 ev:RegisterEvent("PLAYER_LOGIN")
 ev:SetScript("OnEvent", function() DB(); ApplyInset(); ApplyLook() end)
 
-local function OnOff(v) return v and "on" or "off" end
+local function OnOff(v) return v and L["on"] or L["off"] end
 local function Status()
   local d = DB()
-  print(PREFIX .. "/nmi pad (padding " .. OnOff(d.pad) .. ", " .. Padding() .. " px), /nmi padding <px>|auto (now "
-    .. tostring(d.padding) .. "), /nmi follow (at the mouse " .. OnOff(d.follow) .. "), /nmi offset <px> (now "
-    .. tostring(d.offset) .. "), /nmi style classic|mobinfo (now " .. tostring(d.style)
-    .. "), /nmi border (mob reaction colour on the border " .. OnOff(d.reactionBorder) .. ").")
+  print(PREFIX .. L["/nmi pad (padding %s, %s px), /nmi padding <px>|auto (now %s), /nmi follow (at the mouse %s), /nmi offset <px> (now %s), /nmi style classic|mobinfo (now %s), /nmi border (mob reaction colour on the border %s)."]:format(
+    OnOff(d.pad), Padding(), tostring(d.padding), OnOff(d.follow), tostring(d.offset), tostring(d.style), OnOff(d.reactionBorder)))
 end
 
 -- A page below "Neutze's" in the options when Neutze's Core is installed.
@@ -139,7 +139,7 @@ if NeutzePantry and NeutzePantry.AddSubPage then
     t:SetPoint("TOPLEFT", 16, -16); t:SetText("Neutze's MobInfo2 Fix")
     local s = self:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
     s:SetPoint("TOPLEFT", t, "BOTTOMLEFT", 0, -8); s:SetWidth(560); s:SetJustifyH("LEFT")
-    s:SetText("Changes MobInfo2's own mob tooltip. Padding size and cursor distance: /nmi padding <px>|auto, /nmi offset <px>.")
+    s:SetText(L["Changes MobInfo2's own mob tooltip. Padding size and cursor distance: /nmi padding <px>|auto, /nmi offset <px>."])
     local anchor = s
     local function Check(key, text)
       local cb = CreateFrame("CheckButton", nil, self, "UICheckButtonTemplate")
@@ -154,10 +154,10 @@ if NeutzePantry and NeutzePantry.AddSubPage then
       end)
       anchor = cb
     end
-    Check("pad", "Pad the tooltip like a normal tooltip")
-    Check("follow", "Keep the tooltip at the mouse cursor")
-    Check("classic", "Classic game tooltip look (grey border, dark blue background)")
-    Check("reactionBorder", "Colour the border by the mob's reaction (red, yellow, green)")
+    Check("pad", L["Pad the tooltip like a normal tooltip"])
+    Check("follow", L["Keep the tooltip at the mouse cursor"])
+    Check("classic", L["Classic game tooltip look (grey border, dark blue background)"])
+    Check("reactionBorder", L["Colour the border by the mob's reaction (red, yellow, green)"])
   end)
   OpenPanel = NeutzePantry.AddSubPage(panel)
 end
@@ -171,18 +171,18 @@ SlashCmdList.NEUTZEMOBINFO = function(msg)
     local key = cmd == "border" and "reactionBorder" or cmd
     d[key] = not d[key]
     ApplyInset(); ApplyLook()
-    print(PREFIX .. cmd .. " " .. OnOff(d[key]) .. ".")
+    print(PREFIX .. L["%s %s."]:format(cmd, OnOff(d[key])))
   elseif cmd == "style" and (arg == "classic" or arg == "mobinfo") then
     d.style = arg
     ApplyLook()
-    print(PREFIX .. "look " .. arg .. ".")
+    print(PREFIX .. L["look %s."]:format(arg))
   elseif cmd == "padding" and (arg == "auto" or tonumber(arg)) then
     d.padding = tonumber(arg) or "auto"
     ApplyInset()
-    print(PREFIX .. "padding " .. Padding() .. " px (from next tooltip).")
+    print(PREFIX .. L["padding %s px (from next tooltip)."]:format(Padding()))
   elseif cmd == "offset" and tonumber(arg) then
     d.offset = math.max(0, math.min(60, tonumber(arg)))
-    print(PREFIX .. "tooltip " .. d.offset .. " px from the cursor.")
+    print(PREFIX .. L["tooltip %s px from the cursor."]:format(d.offset))
   elseif cmd == "options" and OpenPanel then
     OpenPanel()
   else

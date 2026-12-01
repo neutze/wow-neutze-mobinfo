@@ -12,4 +12,5 @@
 ## SavedVariables: NeutzeMobInfoDB
 ## X-License: MIT
 
+Locales.lua
 NeutzeMobInfo.lua
