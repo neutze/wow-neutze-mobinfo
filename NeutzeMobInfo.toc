@@ -3,6 +3,7 @@
 ## Notes: Gives MobInfo2's own mob tooltip the padding of a normal tooltip and keeps it at the mouse cursor. /nmi
 ## Author: neutze
 ## Version: 0.1.1
+## IconTexture: Interface\Icons\INV_Misc_Spyglass_02
 ## Category: Neutze's
 ## Group: NeutzePantry
 ## Dependencies: MobInfo2
