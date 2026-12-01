@@ -94,6 +94,7 @@ end
 -- All of MobInfo2's lines hang from the level text, so moving it moves them all.
 local function ApplyInset()
   frame:EnableMouse(not DB().follow)   -- under the cursor it must not catch the mouse, or the mouseover would end
+  if DB().follow and frame.SetClampedToScreen then frame:SetClampedToScreen(true) end   -- stays whole at the screen's edge
   local p = Padding()
   MI2TT_MobLevel:ClearAllPoints()
   MI2TT_MobLevel:SetPoint("TOPLEFT", frame, "TOPLEFT", p, -p)
