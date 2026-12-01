@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: Neutze's MobInfo Tooltip
+## Title: Neutze's MobInfo2 Fix
 ## Notes: Gives MobInfo2's own mob tooltip the padding of a normal tooltip and keeps it at the mouse cursor. /nmi
 ## Author: neutze
 ## Version: 0.1.0

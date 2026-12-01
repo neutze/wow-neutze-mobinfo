@@ -1,4 +1,4 @@
-# Neutze's MobInfo Tooltip: built by .github/workflows/release.yml (BigWigsMods packager).
+# Neutze's MobInfo2 Fix: built by .github/workflows/release.yml (BigWigsMods packager).
 package-as: NeutzeMobInfo
 
 ignore:

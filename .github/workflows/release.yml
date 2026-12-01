@@ -1,12 +1,12 @@
 name: Release
 
 # Pushing a tag like v0.1.1 builds the add-on zip, attaches it to the GitHub release and uploads it to CurseForge.
-# Neutze's MobInfo Tooltip is its own CurseForge project (an add-on for MobInfo2, not part of the Neutze's Pantry
+# Neutze's MobInfo2 Fix is its own CurseForge project (an add-on for MobInfo2, not part of the Neutze's Pantry
 # download, Johannes 2026-12-01).
 #
 # One-time setup, in this repo's Settings > Secrets and variables > Actions:
 #   Secrets   tab: CF_API_KEY            = a CurseForge API token
-#   Variables tab: CURSEFORGE_PROJECT_ID = this add-on's CurseForge project ID
+#   Variables tab (optional): CURSEFORGE_PROJECT_ID overrides this add-on's project, 1844251
 # If either is missing, the zip still goes to GitHub and the run shows a warning.
 on:
   push:
@@ -22,7 +22,7 @@ jobs:
     env:
       CF_API_TOKEN: ${{ secrets.CF_API_KEY }}
       GH_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      CURSEFORGE_PROJECT_ID: ${{ vars.CURSEFORGE_PROJECT_ID }}
+      CURSEFORGE_PROJECT_ID: ${{ vars.CURSEFORGE_PROJECT_ID || '1844251' }}
     steps:
       - name: Check CurseForge setup
         run: |

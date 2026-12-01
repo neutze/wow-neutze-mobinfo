@@ -1,4 +1,4 @@
-# Neutze's MobInfo Tooltip
+# Neutze's MobInfo2 Fix
 
 For World of Warcraft: Forever, with [MobInfo2](https://www.curseforge.com/wow/addons/mobinfo2) installed and its own mob tooltip switched on.
 
@@ -13,7 +13,7 @@ Type `/nmi` to see and change the switches. Each one can be turned off.
 It needs MobInfo2 and nothing else. It does not need any other Neutze add-on.
 
 ## Install
-On CurseForge: search for **Neutze's MobInfo Tooltip** and install it for World of Warcraft: Forever. By hand: download `NeutzeMobInfo-vX.Y.Z.zip` from [Releases](https://github.com/neutze/wow-neutze-mobinfo/releases) into `World of Warcraft/_forever_/Interface/AddOns/`.
+On CurseForge: search for **Neutze's MobInfo2 Fix** and install it for World of Warcraft: Forever. By hand: download `NeutzeMobInfo-vX.Y.Z.zip` from [Releases](https://github.com/neutze/wow-neutze-mobinfo/releases) into `World of Warcraft/_forever_/Interface/AddOns/`.
 
 ## Feedback and wishes
 
