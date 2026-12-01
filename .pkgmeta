@@ -1,0 +1,12 @@
+# Neutze's MobInfo Tooltip: built by .github/workflows/release.yml (BigWigsMods packager).
+package-as: NeutzeMobInfo
+
+ignore:
+  - README.md
+  - .github
+  - art
+  - screenshots
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
