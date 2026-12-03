@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- New: its own icon in the AddOns list and next to its page in the options, in the same style as the Neutze's Pantry add-ons.
+
 ## v0.2.0 — 2026-12-01
 - New: menus, buttons and chat messages in German on a German client; every other language shows English. The texts sit in `Locales.lua`, so another language is one more block there.
 - Fixed: at the right or top edge of the screen the tooltip at the cursor stays fully on screen.
